@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 from evaluatee import Evaluatee
 import sys
 
+plt.rcParams["font.family"] = ["Microsoft YaHei"]
 
 def plot_single(fg, e: Evaluatee, line=None):
     data = list(e.data.values())
@@ -22,7 +23,7 @@ def plot_single(fg, e: Evaluatee, line=None):
     )
 
 
-def plot(evaluatee: list[Evaluatee], output = "plot.png"):
+def plot(evaluatee: list[Evaluatee], output="plot.pdf"):
     fig, (ax1) = plt.subplots(1, 1, figsize=(8, 3.8))
     line = [
         "-",
@@ -40,13 +41,12 @@ def plot(evaluatee: list[Evaluatee], output = "plot.png"):
         plot_single(ax1, e, l)
     max_sol = max(e.num_solved() for e in evaluatee)
     min_sol = min(e.num_solved() for e in evaluatee)
-    ax1.set_xlabel("Time(s)")
-    ax1.set_ylabel("Cases Solved")
+    ax1.set_xlabel("时间（秒）")
+    ax1.set_ylabel("解决实例数")
     ax1.legend(bbox_to_anchor=(1.05, 0.5), loc="center left", frameon=False)
     ax1.set_ylim(min_sol * 0.5, max_sol + 20)
     plt.subplots_adjust(right=0.7)
-    plt.show()
-    plt.savefig(output, dpi=400)
+    plt.savefig(output, bbox_inches="tight")
 
 
 if __name__ == "__main__":

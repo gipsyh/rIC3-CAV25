@@ -65,7 +65,7 @@ def scatter_single(fg, x: Evaluatee, y: Evaluatee):
     fg.set_yticks(loc, lab)
 
 
-def scatter(evaluatee: list[Evaluatee], plot_x=4, output="scatter.png"):
+def scatter(evaluatee: list[Evaluatee], plot_x=4, output="scatter.pdf"):
     plot_x = 3
     plot_y = int(math.ceil((len(evaluatee) - 1) / plot_x))
     fig, ax = plt.subplots(plot_y, plot_x, figsize=(4 * plot_x, 4 * plot_y))
@@ -73,9 +73,7 @@ def scatter(evaluatee: list[Evaluatee], plot_x=4, output="scatter.png"):
         ax = [x for sub_ax in ax for x in sub_ax]
     for e, subax in zip(evaluatee[1:], ax):
         scatter_single(subax, evaluatee[0], e)
-    plt.tight_layout()
-    fig.show()
-    fig.savefig(output, dpi=400)
+    plt.savefig(output, bbox_inches="tight")
 
 
 if __name__ == "__main__":
